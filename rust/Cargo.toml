@@ -1,0 +1,29 @@
+[package]
+name = "lexica-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "WASM core for the `lexica` Typst package: locale-aware Unicode collation."
+license = "MIT AND Unicode-3.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# ICU4X collation with embedded (compiled) CLDR data. `compiled_data` and
+# `serde` are default features of the umbrella `icu` crate we rely on here.
+icu = { version = "2.2", default-features = true }
+# CBOR bridge between Typst (`cbor.encode` / `cbor`) and Rust.
+ciborium = "0.2"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# FFI glue for the Typst plugin protocol (only needed for the wasm build).
+wasm-minimal-protocol = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

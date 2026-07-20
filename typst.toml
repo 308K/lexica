@@ -1,0 +1,19 @@
+[package]
+name = "lexica"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["308K <https://github.com/308K>"]
+license = "MIT AND Unicode-3.0"
+description = "Sort string arrays with locale-aware Unicode collation."
+repository = "https://github.com/308K/lexica"
+keywords = ["collation", "sort", "locale", "unicode", "i18n"]
+categories = ["utility"]
+compiler = "0.11.0"
+exclude = [
+    "/rust/",
+    "/build.sh",
+    "/build.ps1",
+    "/tests/",
+    "/.github/",
+    "/CHANGELOG.md",
+]

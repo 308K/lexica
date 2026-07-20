@@ -1,0 +1,16 @@
+# Rust build artifacts
+/rust/target/
+
+# Typst compile outputs
+*.pdf
+!/**/thumbnail.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Note: lexica.wasm IS committed on purpose — it is the published artifact.
+
+.workbuddy/
